@@ -222,10 +222,13 @@ const showLogotype = false;
     view-timeline-inset: 0 var(--end-band);
   }
 
-  /* The page's end; drives .fade-ramp on phones */
+  /* The page's end; drives .fade-ramp on phones. Absolute: in flow it took a grid row plus gap */
   [data-doc-end] {
-    height: 1px;
-    margin-top: -1px;
+    position: absolute;
+    left: 0;
+    bottom: var(--pad-bottom);
+    width: 1px;
+    height: var(--fade-ramp);
     pointer-events: none;
     view-timeline: --doc-end block;
     view-timeline-inset: 0 var(--end-band);
@@ -393,11 +396,11 @@ const showLogotype = false;
   @media (max-width: 767px) {
     .frame {
       --head-fade: 57px;
-      /* Matches BackToTop.astro's 32px */
-      --pad-bottom: 32px;
       /* Solid band under the ramp, as on desktop */
       --end-band: 32px;
       --band-bottom: calc(var(--end-band) + env(safe-area-inset-bottom, 0px));
+      /* Content ends on the band's edge, as on desktop */
+      --pad-bottom: var(--band-bottom);
       grid-template-columns: minmax(0, 1fr);
       grid-template-areas:
         "main"
@@ -419,6 +422,11 @@ const showLogotype = false;
 
     .fade-ramp {
       bottom: var(--band-bottom);
+    }
+
+    /* The band's real edge, safe area included */
+    [data-doc-end] {
+      view-timeline-inset: 0 var(--band-bottom);
     }
 
     /* Phones: the side column scrolls under the text, so the fade tracks the page's end, not the text's */
