@@ -44,9 +44,21 @@ export function initBackToTop(): void {
     );
   }
 
-  new IntersectionObserver(([e]) => button.toggleAttribute("data-shown", !(e?.isIntersecting ?? true))).observe(mark);
+  // Shown once the mark scrolled off, or at the end of a page shorter than that (About, Short)
+  let markGone = false;
+  let atEnd = false;
+  // scrollY: a page that does not scroll has no top to go back to
+  const update = () => button.toggleAttribute("data-shown", markGone || (atEnd && scrollY > 0));
+  new IntersectionObserver(([e]) => {
+    markGone = !(e?.isIntersecting ?? true);
+    update();
+  }).observe(mark);
   if (end) {
-    new IntersectionObserver(([e]) => button.toggleAttribute("data-at-end", e?.isIntersecting ?? false)).observe(end);
+    new IntersectionObserver(([e]) => {
+      atEnd = e?.isIntersecting ?? false;
+      button.toggleAttribute("data-at-end", atEnd);
+      update();
+    }).observe(end);
   }
 
   tapFeedback(button);
