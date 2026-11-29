@@ -4,7 +4,7 @@ import { tapFeedback } from "@/scripts/lib/tap-feedback";
 const clearTextSwap = () => delete document.documentElement.dataset.textSwap;
 
 /** Short/Extended swap under the page change's cross-fade (page-transitions.css). No-op without index.astro's markup */
-export function initAboutToggle(): void {
+export function initBioSwitch(): void {
   const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-version]")];
   if (buttons.length === 0) return;
   const texts = [...document.querySelectorAll<HTMLElement>("[data-text]")];

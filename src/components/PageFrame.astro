@@ -524,7 +524,7 @@ const showLogotype = false;
 </style>
 
 <script>
-  import { initAboutToggle } from "@/scripts/about-toggle";
+  import { initBioSwitch } from "@/scripts/bio-switch";
   import { initBackToTop } from "@/scripts/back-to-top";
   import { initCopyright } from "@/scripts/copyright-glitch";
   import { scrollToTop } from "@/scripts/lib/scroll-to-top";
@@ -532,7 +532,7 @@ const showLogotype = false;
 
   for (const el of document.querySelectorAll<HTMLElement>("[data-year]")) initCopyright(el);
   initBackToTop();
-  initAboutToggle();
+  initBioSwitch();
 
   // Restores the touch scroll indicator (global.css)
   addEventListener("scroll", () => document.documentElement.setAttribute("data-scrolled", ""), {
