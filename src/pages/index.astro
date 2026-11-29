@@ -147,18 +147,23 @@ import { POSITION } from "@/content/position";
 
   const texts = [...document.querySelectorAll<HTMLElement>("[data-text]")];
   const buttons = [...document.querySelectorAll<HTMLButtonElement>("[data-version]")];
+  const head = document.querySelector<HTMLElement>(".page-head");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   let current = "short";
   let latest: ViewTransition | null = null;
 
   const show = (version: string) => {
-    current = version;
+    const away = (head?.getBoundingClientRect().bottom ?? 0) < 0;
     for (const t of texts) t.hidden = t.dataset.text !== version;
     for (const b of buttons) b.setAttribute("aria-pressed", String(b.dataset.version === version));
+    // Toggled from below the toggle (keyboard): the shorter text clamps the scroll
+    if (away) scrollTo({ top: 0, behavior: "instant" });
   };
 
   /** The page change's cross-fade (page-transitions.css). */
   const swap = (version: string) => {
+    // Recorded before show(): that runs a frame later and a tap in between would read stale intent
+    current = version;
     if (reduce.matches || !document.startViewTransition) {
       show(version);
       return;
@@ -172,6 +177,9 @@ import { POSITION } from "@/content/position";
       if (latest === transition) delete root.dataset.textSwap;
     });
   };
+
+  // A nav tap during the swap: the fades need their names when the old page is captured
+  addEventListener("pageswap", () => delete document.documentElement.dataset.textSwap);
 
   for (const button of buttons) {
     tapFeedback(button);
