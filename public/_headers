@@ -1,8 +1,5 @@
 # astro-headers.ts appends security headers at build
 
-/assets/*
-  Cache-Control: public, max-age=31536000, immutable
-
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
 
@@ -20,9 +17,12 @@
 /speculation-rules.json
   Content-Type: application/speculationrules+json
 
-# Production only; previews keep the default so a new deploy shows on reload
+# Host-scoped: workers.dev previews keep the default. `bun run preview` matches too, wrangler dev uses the route host
 https://visua1hue.dev/
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
 
 https://visua1hue.dev/privacy/
+  Cache-Control: public, max-age=300, stale-while-revalidate=86400
+
+https://visua1hue.dev/speculation-rules.json
   Cache-Control: public, max-age=300, stale-while-revalidate=86400
