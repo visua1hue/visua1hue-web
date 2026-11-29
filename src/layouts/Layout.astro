@@ -26,6 +26,7 @@ const faviconHref = import.meta.env.DEV ? "/favicon-dev.svg" : "/favicon.svg";
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
     <link rel="icon" type="image/svg+xml" href={faviconHref} />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     {!noindex && <link rel="canonical" href={canonicalURL.href} />}
     <title>{title}</title>
 
