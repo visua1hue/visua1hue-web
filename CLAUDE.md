@@ -23,7 +23,7 @@ Run `bun fmt`, `bun run lint` and `bun run check`. All must pass. No git hook ru
 
 ## After every change
 
-Run `bun run build`, restart the preview in the mode already running (`preview` or `preview:phone`), and confirm :8799 returns 200 before reporting back. Check `preview:phone` with `curl -k https://127.0.0.1:8799/`. The preview carries the production HTML cache rule (`max-age=300`): reload the page after a rebuild, a plain re-navigation can show the previous build for up to 5 minutes.
+Run `bun run build`, restart the preview in the mode already running (`preview` or `preview:phone`), and confirm :8799 returns 200 before reporting back. Check `preview:phone` with `curl -k https://127.0.0.1:8799/`. The preview carries the production HTML cache rule (`max-age=300, stale-while-revalidate=86400`): reload the page after a rebuild, a plain re-navigation can show the previous build once, up to a day later.
 
 ## Phone preview
 

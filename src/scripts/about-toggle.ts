@@ -32,7 +32,8 @@ export function initAboutToggle(): void {
     root.dataset.textSwap = "";
     const transition = document.startViewTransition(() => show(version));
     latest = transition;
-    // A quick second click skips this one; the newer transition still needs the attribute
+    // A quick second click skips this one: ready rejects, the newer transition still needs the attribute
+    void transition.ready.catch(() => {});
     void transition.finished.finally(() => {
       if (latest === transition) delete root.dataset.textSwap;
     });

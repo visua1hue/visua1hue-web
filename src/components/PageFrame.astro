@@ -412,6 +412,8 @@ const showLogotype = false;
 
     .frame :global(*) {
       scroll-margin-top: calc(var(--hit-target) + 12px + var(--head-fade));
+      /* The band's real edge, safe area included */
+      scroll-margin-bottom: calc(var(--band-bottom) + var(--fade-ramp));
     }
 
     .fade-top {
@@ -540,7 +542,7 @@ const showLogotype = false;
 
   const solidBand = () => document.querySelector<HTMLElement>("[data-fade-solid]")?.offsetHeight ?? 0;
 
-  // Scroll-timeline fallback. 8px slack: at the end, text stops exactly on the band's edge
+  // Scroll-timeline fallback. Threshold 1: the ramp-tall marker counts once fully in view. 8px slack: at the end, text stops exactly on the band's edge
   function watchEnd() {
     const frame = document.querySelector<HTMLElement>(".frame");
     const textEnd = document.querySelector<HTMLElement>("[data-end]");
@@ -553,6 +555,7 @@ const showLogotype = false;
       const inset = Math.max(0, solidBand() - 8);
       io = new IntersectionObserver(([e]) => frame.classList.toggle("at-end", e?.isIntersecting ?? false), {
         rootMargin: `0px 0px -${inset}px 0px`,
+        threshold: 1,
       });
       // Phones: the side column scrolls under the text, so the page's end counts
       io.observe(phone.matches ? docEnd : textEnd);
