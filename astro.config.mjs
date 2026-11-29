@@ -70,7 +70,7 @@ export default defineConfig({
 
   integrations: [securityHeaders(), sitemap({ filter: (page) => !page.endsWith("/privacy/") })],
 
-  // CSS ~12KB; inlining saves a render-blocking request
+  // CSS ~19KB per page (~4KB gzip); inlining saves a render-blocking request
   build: {
     inlineStylesheets: "always",
   },
